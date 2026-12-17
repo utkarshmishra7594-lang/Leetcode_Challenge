@@ -10,7 +10,7 @@ https://leetcode.com/problems/product-sales-analysis-i/
 
 ## Solution
 
-Automatically synchronized from LeetCode on September 19, 2026.
+Automatically synchronized from LeetCode on December 17, 2026.
 
 ## Complexity
 
