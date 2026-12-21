@@ -10,7 +10,7 @@ https://leetcode.com/problems/sign-of-the-product-of-an-array/
 
 ## Solution
 
-Automatically synchronized from LeetCode on October 28, 2026.
+Automatically synchronized from LeetCode on December 21, 2026.
 
 ## Complexity
 
