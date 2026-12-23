@@ -24,15 +24,20 @@ class Solution {
         //     return left;
         // }
         // return searchBST(root.right,val);
-        if(root==null) return null;
-        if(val==root.val){
-            return root;
-        }
 
-        if(val<root.val){
-            return searchBST(root.left,val);
+        //recursive
+        // /
 
+        //bst iterative
+        TreeNode current=root;
+        while(current!=null){
+            if(val==current.val){
+                return current;
+
+            }
+            current=(val<current.val)?current.left:current.right;
         }
-        return searchBST(root.right,val);
+        return null;
+
     }
 }
