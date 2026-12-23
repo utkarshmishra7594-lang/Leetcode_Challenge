@@ -1,27 +1,29 @@
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
 class Solution {
-    public void moveZeroes(int[] nums) {
-        // int j=0;
-        // for(int i=0;i<nums.length;i++){
-        //     if(nums[i]!=0){
-        //         nums[j]=nums[i];
-        //         j++;
-        //     }
-        // }
-        // while(j<nums.length){
-        //     nums[j]=0;
-        //     j++;
-        // }
-
-        int slow=0;
-        for(int fast=0;fast<nums.length;fast++){
-            if(nums[fast]!=0){
-                nums[slow]=nums[fast];
-                slow++;
-            }
+    public TreeNode searchBST(TreeNode root, int val) {
+        if(root==null) return null;
+        if(root.val==val){
+            return root;
         }
-        for(int i=slow;i<nums.length;i++){
-            nums[i]=0;
+        TreeNode left=searchBST(root.left,val);
+        if(left!=null){
+            return left;
         }
+        return searchBST(root.right,val);
         
     }
 }
