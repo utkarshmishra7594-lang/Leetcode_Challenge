@@ -1,5 +1,5 @@
 # Write your MySQL query statement below
-select email
-from Person 
-group by email
-having count(email)>1;
+select class
+from Courses
+group by class
+having count(class)>=5;
