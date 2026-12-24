@@ -1,43 +1,24 @@
-/**
- * Definition for a binary tree node.
- * public class TreeNode {
- *     int val;
- *     TreeNode left;
- *     TreeNode right;
- *     TreeNode() {}
- *     TreeNode(int val) { this.val = val; }
- *     TreeNode(int val, TreeNode left, TreeNode right) {
- *         this.val = val;
- *         this.left = left;
- *         this.right = right;
- *     }
- * }
- */
 class Solution {
-    public TreeNode searchBST(TreeNode root, int val) {
-        // if(root==null) return null;
-        // if(root.val==val){
-        //     return root;
-        // }
-        // TreeNode left=searchBST(root.left,val);
-        // if(left!=null){
-        //     return left;
-        // }
-        // return searchBST(root.right,val);
-
-        //recursive
-        // /
-
-        //bst iterative
-        TreeNode current=root;
-        while(current!=null){
-            if(val==current.val){
-                return current;
-
+    public boolean searchMatrix(int[][] matrix, int target) {
+        int m=matrix.length;//no of rows
+        int n=matrix[0].length;//no of columns
+        int low=0;
+        int high=m*n-1;
+        while(low<=high){
+            int mid=low+(high-low)/2;
+            int row=mid/n;//index of row
+            int col=mid%n;//index of column
+            if(matrix[row][col]==target){
+                return true;
+            }else if(matrix[row][col]<target){
+                low=mid+1;
+            }else{
+                high=mid-1;
             }
-            current=(val<current.val)?current.left:current.right;
-        }
-        return null;
 
+        }
+        return false;
+
+        
     }
 }
