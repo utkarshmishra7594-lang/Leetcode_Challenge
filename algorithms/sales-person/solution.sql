@@ -1,4 +1,11 @@
 # Write your MySQL query statement below
-select player_id,min(event_date) as first_login
-from Activity
-group by player_id;
+select name
+from SalesPerson
+where sales_id not in (
+    select o.sales_id
+    from Orders o
+    join Company c
+    on o.com_id = c.com_id
+    where c.name = 'RED'
+);
+
