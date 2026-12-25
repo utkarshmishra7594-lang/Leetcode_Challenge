@@ -1,42 +1,37 @@
-/**
- * Definition for a binary tree node.
- * public class TreeNode {
- *     int val;
- *     TreeNode left;
- *     TreeNode right;
- *     TreeNode() {}
- *     TreeNode(int val) { this.val = val; }
- *     TreeNode(int val, TreeNode left, TreeNode right) {
- *         this.val = val;
- *         this.left = left;
- *         this.right = right;
- *     }
- * }
- */
 class Solution {
-    public boolean isBalanced(TreeNode root) {
-        return height(root) != -1;
+    public int kthSmallest(int[][] matrix, int k) {
+        int m=matrix.length;
+        int n=matrix[0].length;
+        int low=matrix[0][0];
+        int high=matrix[m-1][n-1];
+        int result=-1;
+        while(low<=high){
+            int guess=(low+high)/2;
+            int ans=fun(matrix,m,n,guess);
+            if(ans<k){
+                low=guess+1;
+            }else{
+                result=guess;
+                high=guess-1;
+
+            }
+        }
+        return result;
+        
     }
 
-    public int height(TreeNode root) {
-        if (root == null) {
-            return 0;
+    int fun(int[][]matrix,int m,int n,int guess){
+        int row=m-1;
+        int col=0;
+        int count=0;
+        while(row>=0 && col<n){
+            if(matrix[row][col]<=guess){
+                count+=row+1;
+                col++;
+            }else{
+                row--;
+            }
         }
-
-        int left = height(root.left);
-        if (left == -1) {
-            return -1;
-        }
-
-        int right = height(root.right);
-        if (right == -1) {
-            return -1;
-        }
-
-        if (Math.abs(left - right) > 1) {
-            return -1;
-        }
-
-        return Math.max(left, right) + 1;
+        return count;
     }
-}   
+}
