@@ -1,37 +1,34 @@
 class Solution {
-    public int kthSmallest(int[][] matrix, int k) {
-        int m=matrix.length;
-        int n=matrix[0].length;
-        int low=matrix[0][0];
-        int high=matrix[m-1][n-1];
-        int result=-1;
-        while(low<=high){
-            int guess=(low+high)/2;
-            int ans=fun(matrix,m,n,guess);
-            if(ans<k){
-                low=guess+1;
-            }else{
-                result=guess;
-                high=guess-1;
-
-            }
+    public long maximumSubarraySum(int[] nums, int k) {
+        HashMap<Integer,Integer>map=new HashMap<>();
+        int left=0;
+        long windowSum=0;
+        for(int i=0;i<k;i++){
+            windowSum+=nums[i];
+            map.put(nums[i],map.getOrDefault(nums[i],0)+1);
         }
-        return result;
+        long maxSum=0;
+        if(map.size()==k){
+            maxSum=windowSum;
+        }
+
+        for(int right=k;right<nums.length;right++){
+            windowSum=windowSum-nums[left]+nums[right];
+            map.put(nums[left],map.get(nums[left])-1);
+            if(map.get(nums[left])==0){
+                map.remove(nums[left]);
+            }
+
+            map.put(nums[right],map.getOrDefault(nums[right],0)+1);
+            left++;
+            if(map.size()==k){
+                maxSum=Math.max(maxSum,windowSum);
+            }
+
+        }
+        return maxSum;
+
         
-    }
-
-    int fun(int[][]matrix,int m,int n,int guess){
-        int row=m-1;
-        int col=0;
-        int count=0;
-        while(row>=0 && col<n){
-            if(matrix[row][col]<=guess){
-                count+=row+1;
-                col++;
-            }else{
-                row--;
-            }
-        }
-        return count;
+        
     }
 }
